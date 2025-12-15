@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Obat Saya</title>
+    <link rel="stylesheet" href="/public/css/patient_style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Jadwal Obat Saya</h1>
+        <p>Selamat datang, <span id="patientUsername"></span>. <button onclick="logout()">Logout</button></p>
+
+        <h2>Jadwal Minum Obat</h2>
+        <ul id="myScheduleList">
+            </ul>
+        <p id="scheduleMessage"></p>
+    </div>
+    <script src="/public/js/app.js"></script>
+    <script>
+        // Panggil fungsi inisialisasi pasien di app.js
+        window.onload = initPatientPage;
+    </script>
+</body>
+</html>

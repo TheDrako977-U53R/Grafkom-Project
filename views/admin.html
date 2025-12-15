@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+    <link rel="stylesheet" href="/public/css/admin_style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Dashboard Admin</h1>
+        <p>Selamat datang, <span id="adminUsername"></span>. <button onclick="logout()">Logout</button></p>
+        
+        <h2>Kelola Pasien</h2>
+        <form id="createPatientForm">
+            <input type="text" id="newPatientUsername" placeholder="Username Pasien" required>
+            <input type="text" id="newPatientUID" placeholder="UID Pasien" required>
+            <button type="submit">Tambah Pasien</button>
+        </form>
+
+        <h3>Daftar Pasien</h3>
+        <ul id="patientList"></ul>
+
+        <h2>Kelola Jadwal Obat</h2>
+        <form id="createScheduleForm">
+            <select id="schedulePatientId" required></select>
+            <input type="text" id="scheduleMedication" placeholder="Nama Obat" required>
+            <input type="text" id="scheduleDosage" placeholder="Dosis">
+            <input type="datetime-local" id="scheduledTime" required>
+            <button type="submit">Buat Jadwal</button>
+        </form>
+
+        <h3>Jadwal Pasien Terpilih</h3>
+        <select id="viewSchedulePatientId" onchange="fetchSchedules(this.value)"></select>
+        <ul id="scheduleList"></ul>
+    </div>
+    <script src="/public/js/app.js"></script>
+    <script>
+        // Panggil fungsi inisialisasi admin di app.js
+        window.onload = initAdminPage;
+    </script>
+</body>
+</html>
